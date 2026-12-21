@@ -40,10 +40,9 @@ h1{margin:0 0 2.5rem;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spa
 .instagram-card:hover .instagram-mark{transform:rotate(-8deg) scale(1.1)}
 .tiktok-card:hover{border-color:#111;background:linear-gradient(120deg,#fff 35%,#efffff)}
 .tiktok-card:hover .tiktok-mark{transform:rotate(8deg) scale(1.1)}
-.social-mark{transition:transform .22s cubic-bezier(.2,.8,.2,1)}
 .social-back{border:0;background:transparent;color:#333;text-decoration:underline;text-underline-offset:4px;font:inherit;cursor:pointer}
 @media(max-width:420px){.social-links{grid-template-columns:1fr}}
-#welcome-view{display:none;min-height:100vh;width:100%;padding:clamp(2rem,6vw,5rem) 1.5rem;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2.5rem,6vh,4rem);overflow:hidden}
+#welcome-view{display:none;min-height:100vh;width:100%;padding:clamp(2rem,6vw,5rem) 1.5rem;flex-direction:column;align-items:center;justify-content:center;gap:clamp(2.5rem,6vh,4rem);overflow:visible}
 #welcome-view h2{margin:0;color:#151515;font-size:clamp(2.8rem,8vw,6rem);font-weight:700;letter-spacing:-.075em;line-height:1;text-align:center}
 .panel-grid{display:grid;grid-template-columns:repeat(3, minmax(88px,104px));gap:clamp(1.6rem,3vw,2.25rem) clamp(1.8rem,4vw,3rem);align-items:center;justify-items:center;padding:18px 22px 24px}
 .panel-button{position:relative;display:flex;align-items:center;justify-content:center;width:clamp(88px,9vw,104px);aspect-ratio:4/5;padding:0;border:2px solid #171717;border-radius:2px;background:linear-gradient(145deg,#fffef9 0%,#fff5c9 100%);box-shadow:4px 5px 0 #171717;cursor:pointer;overflow:visible;transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease,background .22s ease}
@@ -96,7 +95,7 @@ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 @media(max-width:360px){.panel-grid{gap:1.6rem 1rem}.panel-button{width:72px}}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
-  .enter,.panel-button,.folder-glyph,.hover-label,.link-glyph{transition:none}
+  .enter,.panel-button,.folder-glyph,.social-glyph,.social-mark,.social-card{transition:none}
 }
 </style>
 </head>
@@ -115,10 +114,10 @@ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 <nav class="panel-grid" aria-label="Pages">
 <button class="panel-button" type="button" aria-label="Projects page"><span class="folder-glyph" aria-hidden="true"></span><span class="panel-name">Projects</span></button>
 <button class="panel-button" type="button" aria-label="Links page"><span class="social-glyph" aria-hidden="true"></span><span class="panel-name">Social</span></button>
-<button class="panel-button" type="button" aria-label="Open page 3"></button>
-<button class="panel-button" type="button" aria-label="Open page 4"></button>
-<button class="panel-button" type="button" aria-label="Open page 5"></button>
-<button class="panel-button" type="button" aria-label="Open page 6"></button>
+<button class="panel-button" type="button" aria-label="Open blank page 3" title="Open blank page 3"></button>
+<button class="panel-button" type="button" aria-label="Open blank page 4" title="Open blank page 4"></button>
+<button class="panel-button" type="button" aria-label="Open blank page 5" title="Open blank page 5"></button>
+<button class="panel-button" type="button" aria-label="Open blank page 6" title="Open blank page 6"></button>
 </nav>
 </main>
 <main class="page-view" id="page-1" aria-label="Projects page"><button class="social-back page-back" type="button">Back to welcome</button></main>
@@ -130,35 +129,76 @@ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 
 <script>
 (function(){
+  "use strict";
   const body = document.body;
   const welcome = document.getElementById("welcome-view");
+  const enterButton = document.getElementById("enter-button");
+  const panels = Array.from(document.querySelectorAll(".panel-button"));
   const pages = Array.from(document.querySelectorAll(".page-view"));
+  let lastPanel = null;
+
+  function setPageTitle(pageIndex){
+    document.title = pageIndex === 1 ? "Social — LIKHA" : pageIndex === 0 ? "Welcome! — LIKHA" : "LIKHA";
+  }
+
   function showWelcome(){
     body.classList.remove("page-open");
-    pages.forEach(page => page.classList.remove("active"));
-    document.title = "Welcome! — LIKHA";
-    window.scrollTo({top:0,behavior:"instant"});
-  }
-  document.getElementById("enter-button").addEventListener("click", function(){
-    body.classList.add("entered");
-    document.title = "Welcome! — LIKHA";
-    window.scrollTo({top:0,behavior:"instant"});
-  });
-  document.querySelectorAll(".panel-button").forEach(function(button,index){
-    button.addEventListener("click",function(){
-      const target = document.getElementById("page-"+(index+1));
-      if(!target) return;
-      pages.forEach(page => page.classList.remove("active"));
-      target.classList.add("active");
-      body.classList.add("page-open");
-      document.title = index === 1 ? "Social — LIKHA" : "LIKHA";
-      window.scrollTo({top:0,behavior:"instant"});
+    pages.forEach(function(page){
+      page.classList.remove("active");
+      page.setAttribute("aria-hidden","true");
     });
+    welcome.setAttribute("aria-hidden","false");
+    setPageTitle(0);
+    window.scrollTo({top:0,behavior:"auto"});
+    if(lastPanel) lastPanel.focus();
+  }
+
+  function showPage(index, trigger){
+    const target = pages[index];
+    if(!target) return;
+    lastPanel = trigger || panels[index] || null;
+    pages.forEach(function(page){
+      const active = page === target;
+      page.classList.toggle("active",active);
+      page.setAttribute("aria-hidden",String(!active));
+    });
+    welcome.setAttribute("aria-hidden","true");
+    body.classList.add("page-open");
+    setPageTitle(index + 1);
+    window.scrollTo({top:0,behavior:"auto"});
+    const back = target.querySelector(".page-back, #social-back");
+    if(back) back.focus({preventScroll:true});
+  }
+
+  enterButton.addEventListener("click",function(){
+    body.classList.add("entered");
+    welcome.setAttribute("aria-hidden","false");
+    setPageTitle(0);
+    window.scrollTo({top:0,behavior:"auto"});
+    const heading = welcome.querySelector("h2");
+    if(heading){
+      heading.setAttribute("tabindex","-1");
+      heading.focus({preventScroll:true});
+    }
   });
-  document.querySelectorAll(".page-back").forEach(button => button.addEventListener("click",showWelcome));
+
+  panels.forEach(function(button,index){
+    button.addEventListener("click",function(){ showPage(index,button); });
+  });
+
+  document.querySelectorAll(".page-back, #social-back").forEach(function(button){
+    button.addEventListener("click",showWelcome);
+  });
+
   document.addEventListener("keydown",function(event){
-    if(event.key === "Escape" && body.classList.contains("page-open")) showWelcome();
+    if(event.key === "Escape" && body.classList.contains("page-open")){
+      event.preventDefault();
+      showWelcome();
+    }
   });
+
+  pages.forEach(function(page){ page.setAttribute("aria-hidden","true"); });
+  welcome.setAttribute("aria-hidden","true");
 })();
 </script>
 </body>
