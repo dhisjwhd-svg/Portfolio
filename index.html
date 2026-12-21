@@ -18,9 +18,10 @@ h1{margin:0 0 2.5rem;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spa
 .enter{display:inline-flex;align-items:center;justify-content:center;min-width:150px;padding:15px 27px;border:2px solid #171717;background:#fff;color:#171717;text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,transform .2s}
 .enter:hover{background:#171717;color:#fff;transform:translateY(-3px)}
 .enter:focus-visible{outline:3px solid #777;outline-offset:5px}
-#blank-page{display:none;min-height:100vh;background:#fff}
+#blank-page{display:none;min-height:100vh;background:#fff;align-items:center;justify-content:center;padding:2rem}
+#blank-page h2{margin:0;color:#151515;font-size:clamp(2.5rem,8vw,6rem);font-weight:700;letter-spacing:-.075em;line-height:1;text-align:center}
 body.entered #landing{display:none}
-body.entered #blank-page{display:block}
+body.entered #blank-page{display:flex}
 @media(max-width:700px){#landing{grid-template-columns:1fr;grid-template-rows:54vh 46vh}.art-side{min-height:0;height:54vh;padding:1.5rem}.manga-panel{width:min(72%,360px);height:46vh;max-height:430px}.title-side{min-height:0;height:46vh;align-items:center;text-align:center;padding:1.5rem}h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}}
 @media(prefers-reduced-motion:reduce){.enter{transition:none}}
 </style>
@@ -35,11 +36,11 @@ body.entered #blank-page{display:block}
 <button class="enter" id="enter-button" type="button">Enter</button>
 </section>
 </main>
-<main id="blank-page" aria-label="Blank page"></main>
+<main id="blank-page" aria-label="Welcome page"><h2>Welcome!</h2></main>
 <script>
 document.getElementById("enter-button").addEventListener("click",function(){
   document.body.classList.add("entered");
-  document.title=" ";
+  document.title="Welcome!";
   window.scrollTo(0,0);
 });
 </script>
