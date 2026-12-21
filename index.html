@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="LIKHA — a personal portfolio and collection of creative work.">
+  <title>LIKHA — Personal Portfolio</title>
+  <style>
+    :root { color-scheme: light; --ink:#171717; --muted:#85817e; --line:#e8e5e2; --paper:#fff; --accent:#c9879b; }
+    * { box-sizing:border-box; }
+    html, body { margin:0; min-height:100%; background:var(--paper); color:var(--ink); }
+    body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+    .entrance { min-height:100svh; display:flex; flex-direction:column; padding:clamp(24px,5vw,64px); opacity:0; animation:appear .9s ease forwards; }
+    .topline, .bottomline { display:flex; align-items:center; justify-content:space-between; gap:20px; }
+    .eyebrow { font-size:10px; letter-spacing:.19em; text-transform:uppercase; color:var(--muted); }
+    .rule { height:1px; width:100%; background:var(--line); margin-top:22px; }
+    main { flex:1; display:flex; flex-direction:column; justify-content:center; padding:9vh 0 10vh; }
+    .edition { margin:0 0 24px 5px; font-size:10px; letter-spacing:.2em; color:var(--muted); text-transform:uppercase; }
+    h1 { margin:0; font-family: Georgia, "Times New Roman", serif; font-size:clamp(76px,16vw,210px); line-height:.78; font-weight:400; letter-spacing:-.085em; }
+    .subtitle { margin:32px 0 0 7px; font-family:Georgia, "Times New Roman", serif; font-style:italic; font-size:clamp(18px,2.5vw,28px); color:#77716e; }
+    .description { margin:18px 0 0 8px; max-width:360px; color:#777; font-size:12px; line-height:1.8; letter-spacing:.025em; }
+    .bottomline { border-top:1px solid var(--line); padding-top:20px; }
+    .enter { display:inline-flex; align-items:center; gap:18px; padding:12px 0 12px 16px; border:0; background:none; color:var(--ink); font:inherit; font-size:11px; letter-spacing:.17em; text-transform:uppercase; cursor:pointer; transition:gap .25s ease,color .25s ease; }
+    .enter:hover { gap:26px; color:var(--accent); }
+    .arrow { font-size:19px; line-height:1; }
+    .blank { display:none; min-height:100svh; background:#fff; }
+    body.entered .entrance { display:none; }
+    body.entered .blank { display:block; }
+    @keyframes appear { to { opacity:1; } }
+    @media (prefers-reduced-motion: reduce) { .entrance { animation:none; opacity:1; } .enter { transition:none; } }
+  </style>
+</head>
+<body>
+  <section class="entrance" aria-label="Portfolio entrance">
+    <header>
+      <div class="topline">
+        <span class="eyebrow">Personal portfolio</span>
+        <span class="eyebrow">001 — An ongoing collection</span>
+      </div>
+      <div class="rule"></div>
+    </header>
+    <main>
+      <p class="edition">A space for ideas, experiments &amp; things made</p>
+      <h1>LIKHA<span aria-hidden="true">.</span></h1>
+      <p class="subtitle">Ideas made into something real.</p>
+      <p class="description">A personal collection of projects, creative explorations and digital experiments.</p>
+    </main>
+    <footer class="bottomline">
+      <span class="eyebrow">Made with curiosity</span>
+      <button class="enter" id="enter" type="button" aria-label="Enter the portfolio">
+        <span>Enter</span><span class="arrow" aria-hidden="true">↗</span>
+      </button>
+    </footer>
+  </section>
+  <main class="blank" aria-label="Blank white page after entering"></main>
+  <script>
+    document.getElementById("enter").addEventListener("click", () => {
+      document.body.classList.add("entered");
+      document.title = "LIKHA";
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>
