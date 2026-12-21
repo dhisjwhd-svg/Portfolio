@@ -3,23 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moon's Corner</title>
+<title>LIKHA</title>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#fff}
-body{min-height:100vh;font-family:Arial,Helvetica,sans-serif;color:#171717}
-main{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff}
-.visual{min-height:100vh;overflow:hidden;background:#f7f7f7}
-.visual img{display:block;width:100%;height:100vh;object-fit:cover;object-position:center}
-.intro{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(2rem,7vw,7rem)}
-h1{margin:0;font-size:clamp(3.5rem,8vw,8rem);line-height:.9;letter-spacing:-.085em;font-weight:700}
-@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:52vh 48vh}.visual{min-height:0;height:52vh}.visual img{height:52vh}.intro{min-height:48vh;padding:2rem}h1{font-size:clamp(3.5rem,15vw,6rem)}}
+body{min-height:100vh;color:#151515;font-family:Arial,Helvetica,sans-serif}
+main{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
+.art-side{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:clamp(2rem,5vw,5rem);overflow:hidden}
+.manga-panel{width:min(78%,510px);height:min(78vh,680px);position:relative;transform:rotate(-4deg);border:clamp(7px,1.1vw,12px) solid #171717;background:#fff;box-shadow:13px 14px 0 #171717;overflow:hidden}
+.manga-panel:before{content:"";position:absolute;inset:0;border:2px solid rgba(255,255,255,.85);z-index:1;pointer-events:none}
+.manga-panel img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.title-side{min-height:100vh;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(2rem,7vw,7rem)}
+h1{margin:0 0 2.5rem;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spacing:-.095em;font-weight:800}
+.enter{display:inline-flex;align-items:center;justify-content:center;min-width:150px;padding:15px 27px;border:2px solid #171717;background:#fff;color:#171717;text-decoration:none;font-size:.9rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;transition:background .2s,color .2s,transform .2s}
+.enter:hover{background:#171717;color:#fff;transform:translateY(-3px)}
+.enter:focus-visible{outline:3px solid #777;outline-offset:5px}
+@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:54vh 46vh}.art-side{min-height:0;height:54vh;padding:1.5rem}.manga-panel{width:min(72%,360px);height:46vh;max-height:430px}.title-side{min-height:0;height:46vh;align-items:center;text-align:center;padding:1.5rem}h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}}
+@media(prefers-reduced-motion:reduce){.enter{transition:none}}
 </style>
 </head>
 <body>
 <main>
-<section class="visual" aria-label="Portfolio image"><img src="asset/photos/IMG_0630.jpeg" alt=""></section>
-<section class="intro"><h1>Moon’s<br>Corner.</h1></section>
+<section class="art-side" aria-label="Manga-style image panel">
+<div class="manga-panel"><img src="asset/photos/IMG_0630.jpeg" alt=""></div>
+</section>
+<section class="title-side">
+<h1>LIKHA</h1>
+<a class="enter" href="enter.html">Enter</a>
+</section>
 </main>
 </body>
 </html>
