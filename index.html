@@ -9,98 +9,79 @@
   <style>
     :root {
       color-scheme: light;
-      --paper: #f8f7f4;
-      --ink: #242321;
-      --muted: #817d77;
-      --line: #dedbd5;
-      --rose: #ad7181;
-      --serif: Georgia, "Times New Roman", serif;
-      --sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      --paper:#f8f7f4; --ink:#242321; --muted:#817d77;
+      --line:#dedbd5; --rose:#ad7181;
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
     }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
-    body { font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    button, a { font: inherit; }
-    .entrance {
-      min-height: 100svh; display: flex; flex-direction: column;
-      padding: clamp(25px, 5.2vw, 76px);
-      animation: fade-in .8s ease both;
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;background:var(--paper);color:var(--ink)}
+    body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+    button,a{font:inherit}
+    .entrance{min-height:100svh;display:flex;flex-direction:column;padding:clamp(25px,5.2vw,76px);animation:fade-in .8s ease both}
+    .topline,.footline{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .micro{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+    .hairline{height:1px;background:var(--line);margin-top:22px}
+    .opening{flex:1;display:flex;flex-direction:column;justify-content:center;padding:9vh 0 11vh}
+    h1{margin:0;font:400 clamp(82px,17vw,220px)/.78 var(--serif);letter-spacing:-.09em}
+    h1 span{color:var(--rose)}
+    .intro-copy{margin:32px 0 0 8px;max-width:440px;color:#6f6a65;font:italic clamp(17px,2.2vw,25px)/1.4 var(--serif)}
+    .footline{border-top:1px solid var(--line);padding-top:19px}
+    .enter{display:inline-flex;align-items:center;gap:17px;padding:10px 0 10px 15px;border:0;background:none;color:var(--ink);cursor:pointer;font-size:10px;letter-spacing:.2em;text-transform:uppercase;transition:gap .25s ease,color .25s ease}
+    .enter:hover{gap:25px;color:var(--rose)}
+    .enter .arrow{font-size:19px;line-height:1}
+    .portfolio{display:none;min-height:100svh;padding:clamp(24px,4.5vw,64px)}
+    body.entered{background:var(--paper)}
+    body.entered .entrance{display:none}
+    body.entered .portfolio{display:block;animation:rise-in .65s ease both}
+    .site-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+    .wordmark{color:var(--ink);text-decoration:none;font:italic 22px/1 var(--serif);letter-spacing:-.06em}
+    .head-note{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+    .hero{position:relative;padding:clamp(72px,12vh,132px) 0 56px;display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end}
+    .hero:after{content:"";position:absolute;right:3%;top:23%;width:clamp(70px,12vw,150px);aspect-ratio:1;border:1px solid #d9c7c9;border-radius:50%;box-shadow:inset 0 0 0 10px var(--paper),inset 0 0 0 11px #e7dadd;opacity:.8}
+    .section-label{margin:0 0 22px 5px;color:var(--rose);font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+    .hero h2{margin:0;font:400 clamp(52px,8vw,104px)/.9 var(--serif);letter-spacing:-.075em}
+    .hero-index{align-self:end;padding:0 5px 7px;color:var(--muted);font:italic 14px/1.4 var(--serif);text-align:right}
+    .project-list{border-top:1px solid var(--line)}
+    .project{position:relative;display:grid;grid-template-columns:72px minmax(0,1fr) 54px;gap:24px;align-items:center;padding:31px 8px;border-bottom:1px solid var(--line);text-decoration:none;color:inherit;transition:padding .25s ease,background .25s ease}
+    .project:hover{padding-left:19px;padding-right:17px;background:rgba(173,113,129,.045)}
+    .number{align-self:start;padding-top:5px;color:var(--rose);font:italic 18px/1 var(--serif)}
+    .project-copy{min-width:0}
+    .project-type{display:block;margin-bottom:10px;color:var(--muted);font-size:9px;letter-spacing:.18em;text-transform:uppercase}
+    .project h3{margin:0;font:400 clamp(30px,4.4vw,52px)/1 var(--serif);letter-spacing:-.045em}
+    .project p{max-width:570px;margin:12px 0 0;color:#77716c;font-size:13px;line-height:1.7}
+    .project-arrow{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;color:var(--rose);font-size:19px;transition:transform .25s ease,border-color .25s ease}
+    .project:hover .project-arrow{transform:translate(3px,-3px);border-color:var(--rose)}
+    .closing{display:flex;justify-content:space-between;gap:20px;padding:22px 4px 4px;color:var(--muted);font-size:9px;letter-spacing:.16em;text-transform:uppercase}
+    @keyframes fade-in{from{opacity:0}to{opacity:1}}
+    @keyframes rise-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+    @media(max-width:650px){
+      .hero{grid-template-columns:1fr;padding-top:78px;gap:20px}
+      .hero:after{right:5%;top:17%;width:70px}
+      .hero-index{text-align:left}
+      .project{grid-template-columns:34px minmax(0,1fr) 34px;gap:12px;padding:27px 0}
+      .project-arrow{width:32px;height:32px}
+      .project p{font-size:12px}
+      .head-note{text-align:right}
     }
-    .topline, .footline { display:flex; justify-content:space-between; align-items:center; gap:20px; }
-    .micro { font-size:10px; letter-spacing:.19em; text-transform:uppercase; color:var(--muted); }
-    .hairline { height:1px; background:var(--line); margin-top:22px; }
-    .opening { flex:1; display:flex; flex-direction:column; justify-content:center; padding:9vh 0 11vh; }
-    h1 {
-      margin:0; font:400 clamp(82px, 17vw, 220px)/.78 var(--serif);
-      letter-spacing:-.09em;
-    }
-    h1 span { color:var(--rose); }
-    .intro-copy { margin:32px 0 0 8px; color:#6f6a65; font:italic clamp(17px, 2.2vw, 25px)/1.4 var(--serif); }
-    .footline { border-top:1px solid var(--line); padding-top:19px; }
-    .enter {
-      display:inline-flex; align-items:center; gap:17px; padding:10px 0 10px 15px;
-      border:0; background:none; color:var(--ink); cursor:pointer;
-      font-size:10px; letter-spacing:.2em; text-transform:uppercase;
-      transition:gap .25s ease, color .25s ease;
-    }
-    .enter:hover { gap:25px; color:var(--rose); }
-    .enter .arrow { font-size:19px; line-height:1; }
-    .portfolio { display:none; min-height:100svh; padding:clamp(24px, 4.5vw, 64px); }
-    body.entered { background:var(--paper); }
-    body.entered .entrance { display:none; }
-    body.entered .portfolio { display:block; animation:rise-in .65s ease both; }
-    .site-head { display:flex; justify-content:space-between; align-items:center; gap:18px; padding-bottom:18px; border-bottom:1px solid var(--line); }
-    .wordmark { color:var(--ink); text-decoration:none; font:italic 22px/1 var(--serif); letter-spacing:-.06em; }
-    .head-note { font-size:9px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
-    .hero { padding:clamp(76px, 13vh, 150px) 0 clamp(55px, 9vh, 100px); display:grid; grid-template-columns:1fr minmax(180px, 300px); gap:30px; align-items:end; }
-    .section-label { margin:0 0 24px 5px; color:var(--rose); font-size:9px; letter-spacing:.22em; text-transform:uppercase; }
-    .hero h2 { margin:0; font:400 clamp(55px, 9vw, 112px)/.9 var(--serif); letter-spacing:-.075em; }
-    .hero-aside { margin:0 0 4px; max-width:270px; color:#77716c; font:italic 17px/1.55 var(--serif); }
-    .project-list { border-top:1px solid var(--line); }
-    .project {
-      display:grid; grid-template-columns:70px minmax(0, 1fr) auto; gap:24px;
-      align-items:center; padding:32px 5px; border-bottom:1px solid var(--line);
-      text-decoration:none; color:inherit; transition:padding .25s ease, background .25s ease;
-    }
-    .project:hover { padding-left:14px; padding-right:14px; }
-    .number { align-self:start; padding-top:5px; color:var(--rose); font:italic 18px/1 var(--serif); }
-    .project-copy { min-width:0; }
-    .project-type { display:block; margin-bottom:10px; color:var(--muted); font-size:9px; letter-spacing:.18em; text-transform:uppercase; }
-    .project h3 { margin:0; font:400 clamp(30px, 4.4vw, 52px)/1 var(--serif); letter-spacing:-.045em; }
-    .project p { max-width:570px; margin:12px 0 0; color:#77716c; font-size:13px; line-height:1.7; }
-    .project-arrow { display:grid; place-items:center; width:42px; height:42px; border:1px solid var(--line); border-radius:50%; color:var(--rose); font-size:19px; transition:transform .25s ease, border-color .25s ease; }
-    .project:hover .project-arrow { transform:translate(3px,-3px); border-color:var(--rose); }
-    .closing { display:flex; justify-content:space-between; gap:20px; padding:22px 4px 4px; color:var(--muted); font-size:9px; letter-spacing:.16em; text-transform:uppercase; }
-    @keyframes fade-in { from { opacity:0; } to { opacity:1; } }
-    @keyframes rise-in { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
-    @media (max-width:650px) {
-      .hero { grid-template-columns:1fr; padding-top:85px; gap:24px; }
-      .hero-aside { max-width:330px; }
-      .project { grid-template-columns:34px minmax(0,1fr) 34px; gap:12px; padding:27px 0; }
-      .project-arrow { width:32px; height:32px; }
-      .project p { font-size:12px; }
-      .head-note { text-align:right; }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
-    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
   <section class="entrance" aria-label="LIKHA entrance">
     <header>
       <div class="topline">
-        <span class="micro">Personal portfolio</span>
-        <span class="micro">A selection of work · 001</span>
+        <span class="micro">Moon / Portfolio</span>
+        <span class="micro">001 — 003</span>
       </div>
       <div class="hairline"></div>
     </header>
     <main class="opening">
       <h1>LIKHA<span>.</span></h1>
-      <p class="intro-copy">A home for the digital worlds I build.</p>
+      <p class="intro-copy">A collection of digital projects shaped by curiosity and imagination.</p>
     </main>
     <footer class="footline">
-      <span class="micro">Moon · Independent creator</span>
+      <span class="micro">Independent creator</span>
       <button class="enter" id="enter" type="button" aria-label="Enter the portfolio">
         <span>Enter</span><span class="arrow" aria-hidden="true">↗</span>
       </button>
@@ -110,14 +91,14 @@
   <main class="portfolio" id="portfolio" aria-label="Selected projects">
     <header class="site-head">
       <a class="wordmark" href="#" aria-label="LIKHA home">likha.</a>
-      <span class="head-note">Selected projects / 2026</span>
+      <span class="head-note">Project index / 2026</span>
     </header>
     <section class="hero">
       <div>
-        <p class="section-label">A small index of things made</p>
-        <h2>Selected<br>work<span style="color:var(--rose)">.</span></h2>
+        <p class="section-label">An evolving body of work</p>
+        <h2>Made to<br>explore<span style="color:var(--rose)">.</span></h2>
       </div>
-      <p class="hero-aside">Three ongoing projects, each with its own purpose and point of view.</p>
+      <p class="hero-index">Three projects<br>01 — 03</p>
     </section>
 
     <section class="project-list" aria-label="Projects">
@@ -126,7 +107,7 @@
         <div class="project-copy">
           <span class="project-type">Personal space · Archive</span>
           <h3>Niche</h3>
-          <p>A personal corner for interests, favourite discoveries, and the things that inspire me — gathered into one evolving collection.</p>
+          <p>A personal collection of interests, favourite discoveries, and creative inspirations, brought together in one place.</p>
         </div>
         <span class="project-arrow" aria-hidden="true">↗</span>
       </a>
@@ -135,7 +116,7 @@
         <div class="project-copy">
           <span class="project-type">People · Community</span>
           <h3>Velora</h3>
-          <p>A creative space built around a team of individuals, bringing our personalities, shared interests, and ideas together.</p>
+          <p>A shared space for a creative team to introduce its members, celebrate individual personalities, and bring ideas together.</p>
         </div>
         <span class="project-arrow" aria-hidden="true">↗</span>
       </a>
@@ -144,7 +125,7 @@
         <div class="project-copy">
           <span class="project-type">Interface · Experiment</span>
           <h3>Lumio OS</h3>
-          <p>An experimental web-based desktop environment exploring how familiar apps and everyday digital tools could work in one place.</p>
+          <p>An experimental web desktop that explores a more unified way to bring apps, tools, and everyday digital experiences together.</p>
         </div>
         <span class="project-arrow" aria-hidden="true">↗</span>
       </a>
@@ -158,8 +139,8 @@
   <script>
     document.getElementById("enter").addEventListener("click", () => {
       document.body.classList.add("entered");
-      document.title = "LIKHA — Selected Work";
-      window.scrollTo({ top: 0, behavior: "instant" });
+      document.title = "LIKHA — Project Index";
+      window.scrollTo({top:0,behavior:"instant"});
     });
   </script>
 </body>
