@@ -109,6 +109,18 @@ h1{margin:0 0 2.5rem;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spa
 .social-glyph:before{content:"";position:absolute;left:8px;top:19px;width:32px;height:2.5px;background:#242424;transform:rotate(-17deg);box-shadow:0 -1px 0 #242424}
 .social-glyph:after{content:"";position:absolute;left:3px;top:3px;width:11px;height:11px;border:2.5px solid #242424;border-radius:50%;background:#f7cfe0;box-shadow:27px 3px 0 -1px #d8d0f5,27px 3px 0 1.5px #242424,13px 22px 0 -1px #fff0ad,13px 22px 0 1.5px #242424}
 .panel-button:nth-child(2):hover .social-glyph{transform:translateY(-3px) rotate(-5deg) scale(1.08)}
+
+.velora-glyph{position:relative;display:block;width:43px;height:43px;border-radius:50%;background:
+ radial-gradient(ellipse 20% 39% at 50% 23%,#f2c6dc 0 75%,transparent 78%),
+ radial-gradient(ellipse 20% 39% at 50% 77%,#d8d0f5 0 75%,transparent 78%),
+ radial-gradient(ellipse 39% 20% at 23% 50%,#f7d9e7 0 75%,transparent 78%),
+ radial-gradient(ellipse 39% 20% at 77% 50%,#e5dff8 0 75%,transparent 78%);
+ filter:drop-shadow(2px 3px 0 rgba(23,23,23,.12));
+ transition:transform .28s cubic-bezier(.2,.8,.2,1),filter .28s ease}
+.velora-glyph:before{content:"";position:absolute;inset:11px;border:2px solid #242424;border-radius:50%;background:radial-gradient(circle,#fff3c8 0 35%,#f4c8dd 38% 100%);box-shadow:0 0 0 2px #fff9}
+.velora-glyph:after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#242424;font-size:15px;line-height:1}
+.velora-button:hover .velora-glyph{transform:rotate(45deg) scale(1.13);filter:drop-shadow(3px 4px 0 rgba(23,23,23,.16))}
+
 @keyframes pageEnter{
   from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}
   to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
@@ -155,7 +167,7 @@ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 <nav class="panel-grid" aria-label="Pages">
 <button class="panel-button" type="button" aria-label="Projects page"><span class="folder-glyph" aria-hidden="true"></span><span class="panel-name">Projects</span></button>
 <button class="panel-button" type="button" aria-label="Links page"><span class="social-glyph" aria-hidden="true"></span><span class="panel-name">Social</span></button>
-<button class="panel-button" type="button" aria-label="Open VELORA" title="Open VELORA"><span class="panel-name">VELORA</span></button>
+<button class="panel-button velora-button" type="button" aria-label="Open VELORA" title="Open VELORA"><span class="velora-glyph" aria-hidden="true"></span><span class="panel-name">VELORA</span></button>
 <button class="panel-button" type="button" aria-label="Open blank page 4" title="Open blank page 4"></button>
 <button class="panel-button" type="button" aria-label="Open blank page 5" title="Open blank page 5"></button>
 <button class="panel-button" type="button" aria-label="Open blank page 6" title="Open blank page 6"></button>
