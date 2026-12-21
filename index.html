@@ -155,7 +155,7 @@ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 <nav class="panel-grid" aria-label="Pages">
 <button class="panel-button" type="button" aria-label="Projects page"><span class="folder-glyph" aria-hidden="true"></span><span class="panel-name">Projects</span></button>
 <button class="panel-button" type="button" aria-label="Links page"><span class="social-glyph" aria-hidden="true"></span><span class="panel-name">Social</span></button>
-<button class="panel-button" type="button" aria-label="Open blank page 3" title="Open blank page 3"></button>
+<button class="panel-button" type="button" aria-label="Open VELORA" title="Open VELORA"><span class="panel-name">VELORA</span></button>
 <button class="panel-button" type="button" aria-label="Open blank page 4" title="Open blank page 4"></button>
 <button class="panel-button" type="button" aria-label="Open blank page 5" title="Open blank page 5"></button>
 <button class="panel-button" type="button" aria-label="Open blank page 6" title="Open blank page 6"></button>
@@ -224,7 +224,7 @@ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
   });
 
   panels.forEach(function(button,index){
-    button.addEventListener("click",function(){ showPage(index,button); });
+    button.addEventListener("click",function(){ if(index === 2){ window.location.href = "https://dhisjwhd-svg.github.io/VELORA/"; return; } showPage(index,button); });
   });
 
   document.querySelectorAll(".page-back, #social-back").forEach(function(button){
