@@ -49,10 +49,19 @@ h1{margin:0 0 2.5rem;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spa
 .panel-button:nth-child(2):hover .link-glyph{transform:translateY(-3px) rotate(-5deg) scale(1.08)}
 .panel-button:nth-child(2):hover .link-glyph:before{background:#c7baf0}
 .panel-button:nth-child(2):hover .link-glyph:after{background:#f1b2ce}
+@keyframes pageEnter{
+  from{opacity:0;transform:translateY(18px) scale(.985);filter:blur(5px)}
+  to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes landingEnter{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+#landing{animation:landingEnter .75s cubic-bezier(.2,.75,.25,1) both}
 body.entered #landing{display:none}
-body.entered #welcome-view{display:flex}
+body.entered #welcome-view{display:flex;animation:pageEnter .62s cubic-bezier(.2,.75,.25,1) both}
 body.page-open #welcome-view{display:none}
-body.page-open #blank-page{display:flex}
+body.page-open #blank-page{display:flex;animation:pageEnter .62s cubic-bezier(.2,.75,.25,1) both}
 @media(max-width:700px){
 #landing{grid-template-columns:1fr;grid-template-rows:54vh 46vh}
 .art-side{min-height:0;height:54vh;padding:1.5rem}
@@ -64,7 +73,10 @@ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 .panel-button{width:clamp(76px,21vw,90px)}
 }
 @media(max-width:360px){.panel-grid{gap:1.6rem 1rem}.panel-button{width:72px}}
-@media(prefers-reduced-motion:reduce){.enter,.panel-button,.folder-glyph,.hover-label,.link-glyph{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+  .enter,.panel-button,.folder-glyph,.hover-label,.link-glyph{transition:none}
+}
 </style>
 </head>
 <body>
