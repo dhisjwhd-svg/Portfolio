@@ -42,8 +42,10 @@ h1{margin:0 0 2.5rem;font-size:clamp(5rem,12vw,11rem);line-height:.82;letter-spa
 .panel-button:hover .folder-glyph{transform:translateY(-3px) scale(1.07)}
 .hover-label{position:absolute;left:50%;top:calc(100% + 12px);z-index:3;transform:translate(-50%,5px) rotate(-2deg);padding:7px 12px;background:#171717;color:#fff;border:1px solid #171717;font-size:.65rem;font-weight:800;letter-spacing:.18em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;box-shadow:3px 3px 0 #c9c9c9}
 .panel-button:first-child:hover .hover-label,.panel-button:first-child:focus-visible .hover-label{opacity:1;transform:translate(-50%,0) rotate(-2deg)}
-.link-glyph{font-family:Arial,sans-serif;font-size:2.45rem;line-height:1;filter:grayscale(1);transition:transform .2s ease}
-.panel-button:nth-child(2):hover .link-glyph{transform:rotate(-12deg) scale(1.12)}
+.link-glyph{display:block;width:43px;height:43px;overflow:visible;transition:transform .22s ease}
+.link-glyph path{fill:none;stroke:#171717;stroke-width:3.1;stroke-linecap:round;stroke-linejoin:round}
+.link-glyph .link-cut{stroke:#fff;stroke-width:5.2}
+.panel-button:nth-child(2):hover .link-glyph{transform:rotate(-12deg) scale(1.1)}
 body.entered #landing{display:none}
 body.entered #welcome-view{display:flex}
 body.page-open #welcome-view{display:none}
@@ -76,7 +78,7 @@ h1{font-size:clamp(4.5rem,20vw,7rem);margin-bottom:1.8rem}
 <h2>Welcome!</h2>
 <nav class="panel-grid" aria-label="Pages">
 <button class="panel-button" type="button" aria-label="Projects page"><span class="folder-glyph" aria-hidden="true"></span><span class="hover-label">PROJECTS</span></button>
-<button class="panel-button" type="button" aria-label="Links page"><span class="link-glyph" aria-hidden="true">🔗</span></button>
+<button class="panel-button" type="button" aria-label="Links page"><svg class="link-glyph" viewBox="0 0 48 48" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><path d="M19.2 29.1 15.7 32.6a8.1 8.1 0 0 1-11.5-11.5l8.1-8.1a8.1 8.1 0 0 1 11.5 0"/><path d="m28.8 18.9 3.5-3.5a8.1 8.1 0 0 1 11.5 11.5l-8.1 8.1a8.1 8.1 0 0 1-11.5 0"/><path d="m17.5 30.5 13-13"/><path class="link-cut" d="m19.5 28.5 9-9"/><path d="m19.5 28.5 9-9"/></svg></button>
 <button class="panel-button" type="button" aria-label="Open page 3"></button>
 <button class="panel-button" type="button" aria-label="Open page 4"></button>
 <button class="panel-button" type="button" aria-label="Open page 5"></button>
